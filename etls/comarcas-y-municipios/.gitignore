@@ -1,0 +1,8 @@
+# Datos de Hacienda y ficheros generados: no se suben al repositorio
+data/
+output/
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.log
