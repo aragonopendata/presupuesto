@@ -19,10 +19,26 @@ Las principales funcionalidades de la aplicación son:
 
  * Permitir la búsqueda de texto libre en el conjunto de los presupuestos para encontrar cualquier dato de forma sencilla
 
-Para más información, consulta las memorias del proyecto para las fases [uno](docs/Memoria Fase 1.pdf) y [dos](docs/Memoria Fase 2.pdf). Y las instrucciones de instalación en el fichero [`INSTALL.md`](INSTALL.md).
+Para más información, consulta las memorias del proyecto para las fases [uno](<docs/Memoria Fase 1.pdf>) y [dos](<docs/Memoria Fase 2.pdf>). Y las instrucciones de instalación en el fichero [`INSTALL.md`](INSTALL.md).
 
 [1]: http://presupuesto.aragon.es
 [3]: http://opendata.aragon.es/
+
+### Despliegue
+
+La aplicación se despliega con Docker Compose y tiene tres servicios:
+
+| Servicio | Contenido |
+|---|---|
+| `nginx` | Sirve los ficheros estáticos y publica la aplicación en el puerto `NGINX_PORT` |
+| `djangopresu` | Aplicación Django |
+| `postgres` | PostgreSQL 13 |
+
+Los pasos están en [`INSTALL.md`](INSTALL.md). Los datos se cargan con comandos de `manage.py`; los scripts que preparan los ficheros de origen están en `etls/`.
+
+### Ramas
+
+`master` y `develop` tienen el mismo contenido. Los servidores despliegan `develop`. Los cambios se anotan en [`CHANGELOG.md`](CHANGELOG.md).
 
 ### Licencia
 
